@@ -7,6 +7,14 @@
 
 Better description TODO.
 
+## Status of the project
+
+The font is currently on its (very) early stage of development, the end goals are the following:
+1. Match [Giphurs](https://github.com/Corne2Plum3/Giphurs) in glyph coverage and font features (except small caps)
+2. Create a "code" version of the font with coding ligature (like [Fira Code](https://github.com/tonsky/FiraCode))
+
+The list of tasks and the details are here: https://github.com/users/Corne2Plum3/projects/9
+
 ## 0. Requirements
 
 Before going further, you're going to need these installed on your system to compile the font and create the images.
