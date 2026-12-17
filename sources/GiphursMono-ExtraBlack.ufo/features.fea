@@ -1,3 +1,103 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+
+
+# GSUB 
+
+
+lookup ccmp_Soft_dotted_i_j {
+  lookupflag 0;
+    sub [\i \j ]' [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 ]  by [\dotlessi \uni0237 ];
+    sub [\i \j ]' [\uni0327 ] [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 ]  by [\dotlessi \uni0237 ];
+    sub [\i \j ]' [\uni0327 ] [\uni0327 ] [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 ]  by [\dotlessi \uni0237 ];
+} ccmp_Soft_dotted_i_j;
+
+feature ccmp {
+
+ script DFLT;
+     language dflt ;
+      lookup ccmp_Soft_dotted_i_j;
+
+ script latn;
+     language dflt ;
+      lookup ccmp_Soft_dotted_i_j;
+} ccmp;
+
+# GPOS 
+
+
+lookup mark_Mark_positioning {
+  lookupflag 0;
+  markClass [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 ] <anchor 642 1040> @top_center;
+  pos base [\A \B \D \H \I \O \P \Q \R \S \T \U \V \W \X \Y \Z ] <anchor 616 1380> mark @top_center;
+  pos base [\C \G \Ccedilla ] <anchor 652 1380> mark @top_center;
+  pos base [\E \F ] <anchor 621 1380> mark @top_center;
+  pos base [\J ] <anchor 972 1380> mark @top_center;
+  pos base [\K ] <anchor 651 1380> mark @top_center;
+  pos base [\L ] <anchor 260 1380> mark @top_center;
+  pos base [\M ] <anchor 610 1380> mark @top_center;
+  pos base [\N ] <anchor 617 1380> mark @top_center;
+  pos base [\a ] <anchor 610 1040> mark @top_center;
+  pos base [\b \h \k ] <anchor 250 1380> mark @top_center;
+  pos base [\c \ccedilla ] <anchor 650 1050> mark @top_center;
+  pos base [\d ] <anchor 982 1380> mark @top_center;
+  pos base [\e \o ] <anchor 616 1050> mark @top_center;
+  pos base [\f ] <anchor 725 1380> mark @top_center;
+  pos base [\g ] <anchor 589 1040> mark @top_center;
+  pos base [\i \idieresis \udieresis \ydieresis ] <anchor 616 1440> mark @top_center;
+  pos base [\j ] <anchor 762 1440> mark @top_center;
+  pos base [\l ] <anchor 533 1380> mark @top_center;
+  pos base [\m ] <anchor 646 1040> mark @top_center;
+  pos base [\n \r \u \v \w \x \y \z \dotlessi ] <anchor 616 1040> mark @top_center;
+  pos base [\p ] <anchor 630 1040> mark @top_center;
+  pos base [\q ] <anchor 602 1040> mark @top_center;
+  pos base [\s ] <anchor 606 1040> mark @top_center;
+  pos base [\t ] <anchor 535 1380> mark @top_center;
+  pos base [\uni25CC ] <anchor 620 1040> mark @top_center;
+  pos base [\uni0237 ] <anchor 762 1040> mark @top_center;
+  pos base [\Agrave \Aacute \Acircumflex \Atilde \Igrave \Iacute \Icircumflex \Ograve \Oacute \Ocircumflex \Otilde \Ugrave \Uacute \Ucircumflex \Yacute ] <anchor 616 1716> mark @top_center;
+  pos base [\Adieresis \Idieresis \Odieresis \Udieresis ] <anchor 616 1780> mark @top_center;
+  pos base [\Aring ] <anchor 616 1820> mark @top_center;
+  pos base [\Egrave \Eacute \Ecircumflex ] <anchor 621 1716> mark @top_center;
+  pos base [\Edieresis ] <anchor 621 1780> mark @top_center;
+  pos base [\Ntilde ] <anchor 617 1716> mark @top_center;
+  pos base [\agrave \aacute \acircumflex \atilde ] <anchor 610 1376> mark @top_center;
+  pos base [\adieresis ] <anchor 610 1440> mark @top_center;
+  pos base [\aring ] <anchor 610 1480> mark @top_center;
+  pos base [\egrave \eacute \ecircumflex \ograve \oacute \ocircumflex \otilde ] <anchor 616 1386> mark @top_center;
+  pos base [\edieresis \odieresis ] <anchor 616 1450> mark @top_center;
+  pos base [\igrave \iacute \icircumflex \ntilde \ugrave \uacute \ucircumflex \yacute ] <anchor 616 1376> mark @top_center;
+} mark_Mark_positioning;
+
+lookup mkmk_mark_to_mark_top_center {
+  lookupflag 0;
+  markClass [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 ] <anchor 642 1040> @mkmk_top_center;
+  pos mark [\gravecomb \acutecomb \uni0302 \tildecomb ] <anchor 642 1376> mark @mkmk_top_center;
+  pos mark [\uni0308 \uni0307 ] <anchor 642 1440> mark @mkmk_top_center;
+  pos mark [\uni030A ] <anchor 642 1480> mark @mkmk_top_center;
+} mkmk_mark_to_mark_top_center;
+
+feature mark {
+
+ script DFLT;
+     language dflt ;
+      lookup mark_Mark_positioning;
+
+ script latn;
+     language dflt ;
+      lookup mark_Mark_positioning;
+} mark;
+
+feature mkmk {
+
+ script DFLT;
+     language dflt ;
+      lookup mkmk_mark_to_mark_top_center;
+
+ script latn;
+     language dflt ;
+      lookup mkmk_mark_to_mark_top_center;
+} mkmk;
 
 @GDEF_Simple = [\space \exclam \quotedbl \numbersign \dollar \percent \ampersand 
 	\quotesingle \parenleft \parenright \asterisk \plus \comma \hyphen \period 
@@ -5,10 +105,19 @@
 	\less \equal \greater \question \at \A \B \C \D \E \F \G \H \I \J \K \L \M \N \O \P \Q \R \S \T 
 	\U \V \W \X \Y \Z \bracketleft \backslash \bracketright \asciicircum \underscore 
 	\grave \a \b \c \d \e \f \g \h \i \j \k \l \m \n \o \p \q \r \s \t \u \v \w \x \y \z \braceleft \bar 
-	\braceright \asciitilde ];
+	\braceright \asciitilde \uni25CC \dotlessi \uni0237 \Agrave \Aacute 
+	\Acircumflex \Atilde \Adieresis \Aring \Ccedilla \Egrave \Eacute \Ecircumflex 
+	\Edieresis \Igrave \Iacute \Icircumflex \Idieresis \Ntilde \Ograve \Oacute 
+	\Ocircumflex \Otilde \Odieresis \Ugrave \Uacute \Ucircumflex \Udieresis \Yacute 
+	\agrave \aacute \acircumflex \atilde \adieresis \aring \ccedilla \egrave \eacute 
+	\ecircumflex \edieresis \igrave \iacute \icircumflex \idieresis \ntilde \ograve 
+	\oacute \ocircumflex \otilde \odieresis \ugrave \uacute \ucircumflex \udieresis 
+	\yacute \ydieresis ];
+@GDEF_Mark = [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 
+	\uni0327 ];
 
 table GDEF {
-  GlyphClassDef @GDEF_Simple, , , ;
+  GlyphClassDef @GDEF_Simple, , @GDEF_Mark, ;
 
 } GDEF;
 
