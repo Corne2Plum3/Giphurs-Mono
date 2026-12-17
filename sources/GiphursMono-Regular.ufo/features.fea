@@ -1,4 +1,3 @@
-#Mark attachment classes (defined in GDEF, used in lookupflags)
 
 @GDEF_Simple = [\space \exclam \quotedbl \numbersign \dollar \percent \ampersand 
 	\quotesingle \parenleft \parenright \asterisk \plus \comma \hyphen \period 
