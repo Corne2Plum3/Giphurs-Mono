@@ -1,3 +1,68 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+
+
+# GPOS 
+
+
+lookup mark_Mark_positioning {
+  lookupflag 0;
+  markClass [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A ] <anchor 642 1040> @top_center;
+  pos base [\A \B \D \H \I \O \P \Q \R \S \T \U \V \W \X \Y \Z ] <anchor 616 1380> mark @top_center;
+  pos base [\C \G ] <anchor 652 1380> mark @top_center;
+  pos base [\E \F ] <anchor 621 1380> mark @top_center;
+  pos base [\J ] <anchor 972 1380> mark @top_center;
+  pos base [\K ] <anchor 651 1380> mark @top_center;
+  pos base [\L ] <anchor 260 1380> mark @top_center;
+  pos base [\M ] <anchor 610 1380> mark @top_center;
+  pos base [\N ] <anchor 617 1380> mark @top_center;
+  pos base [\a ] <anchor 610 1040> mark @top_center;
+  pos base [\b \h \k ] <anchor 250 1380> mark @top_center;
+  pos base [\c ] <anchor 650 1050> mark @top_center;
+  pos base [\d ] <anchor 982 1380> mark @top_center;
+  pos base [\e \o ] <anchor 616 1050> mark @top_center;
+  pos base [\f ] <anchor 725 1380> mark @top_center;
+  pos base [\g ] <anchor 589 1040> mark @top_center;
+  pos base [\i ] <anchor 616 1440> mark @top_center;
+  pos base [\j ] <anchor 762 1440> mark @top_center;
+  pos base [\l ] <anchor 533 1380> mark @top_center;
+  pos base [\m ] <anchor 646 1040> mark @top_center;
+  pos base [\n \r \u \v \w \x \y \z ] <anchor 616 1040> mark @top_center;
+  pos base [\p ] <anchor 630 1040> mark @top_center;
+  pos base [\q ] <anchor 602 1040> mark @top_center;
+  pos base [\s ] <anchor 606 1040> mark @top_center;
+  pos base [\t ] <anchor 535 1380> mark @top_center;
+} mark_Mark_positioning;
+
+lookup mkmk_mark_to_mark_top_center {
+  lookupflag 0;
+  markClass [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A ] <anchor 642 1040> @mkmk_top_center;
+  pos mark [\gravecomb \acutecomb \uni0302 \tildecomb ] <anchor 642 1376> mark @mkmk_top_center;
+  pos mark [\uni0308 ] <anchor 642 1440> mark @mkmk_top_center;
+  pos mark [\uni030A ] <anchor 642 1480> mark @mkmk_top_center;
+} mkmk_mark_to_mark_top_center;
+
+feature mark {
+
+ script DFLT;
+     language dflt ;
+      lookup mark_Mark_positioning;
+
+ script latn;
+     language dflt ;
+      lookup mark_Mark_positioning;
+} mark;
+
+feature mkmk {
+
+ script DFLT;
+     language dflt ;
+      lookup mkmk_mark_to_mark_top_center;
+
+ script latn;
+     language dflt ;
+      lookup mkmk_mark_to_mark_top_center;
+} mkmk;
 
 @GDEF_Simple = [\space \exclam \quotedbl \numbersign \dollar \percent \ampersand 
 	\quotesingle \parenleft \parenright \asterisk \plus \comma \hyphen \period 
@@ -6,9 +71,10 @@
 	\U \V \W \X \Y \Z \bracketleft \backslash \bracketright \asciicircum \underscore 
 	\grave \a \b \c \d \e \f \g \h \i \j \k \l \m \n \o \p \q \r \s \t \u \v \w \x \y \z \braceleft \bar 
 	\braceright \asciitilde ];
+@GDEF_Mark = [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A ];
 
 table GDEF {
-  GlyphClassDef @GDEF_Simple, , , ;
+  GlyphClassDef @GDEF_Simple, , @GDEF_Mark, ;
 
 } GDEF;
 

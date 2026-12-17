@@ -192,5 +192,17 @@
     <string>braceright.glif</string>
     <key>asciitilde</key>
     <string>asciitilde.glif</string>
+    <key>gravecomb</key>
+    <string>gravecomb.glif</string>
+    <key>acutecomb</key>
+    <string>acutecomb.glif</string>
+    <key>uni0302</key>
+    <string>uni0302.glif</string>
+    <key>tildecomb</key>
+    <string>tildecomb.glif</string>
+    <key>uni0308</key>
+    <string>uni0308.glif</string>
+    <key>uni030A</key>
+    <string>uni030A_.glif</string>
   </dict>
 </plist>
