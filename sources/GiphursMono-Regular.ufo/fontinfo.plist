@@ -11,7 +11,7 @@
     <key>versionMajor</key>
     <integer>0</integer>
     <key>versionMinor</key>
-    <integer>100</integer>
+    <integer>110</integer>
     <key>copyright</key>
     <string>Copyright 2026 The Giphurs Mono Project Authors (https://github.com/Corne2Plum3/Giphurs-Mono)</string>
     <key>unitsPerEm</key>
@@ -37,7 +37,7 @@
     <key>openTypeHheaLineGap</key>
     <integer>0</integer>
     <key>openTypeNameVersion</key>
-    <string>Version 0.100</string>
+    <string>Version 0.110</string>
     <key>openTypeOS2WidthClass</key>
     <integer>5</integer>
     <key>openTypeOS2WeightClass</key>
