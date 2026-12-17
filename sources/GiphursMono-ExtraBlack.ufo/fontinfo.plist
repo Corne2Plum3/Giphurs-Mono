@@ -29,7 +29,7 @@
     <key>note</key>
     <string>2026-11-10: Created with FontForge (http://fontforge.org)</string>
     <key>openTypeHeadCreated</key>
-    <string>2026/12/17 16:36:16</string>
+    <string>2026/12/17 17:01:46</string>
     <key>openTypeHheaAscender</key>
     <integer>2048</integer>
     <key>openTypeHheaDescender</key>
@@ -72,7 +72,7 @@
     <key>postscriptUnderlinePosition</key>
     <integer>-204</integer>
     <key>postscriptIsFixedPitch</key>
-    <false/>
+    <true/>
     <key>guidelines</key>
     <array>
       <dict>
