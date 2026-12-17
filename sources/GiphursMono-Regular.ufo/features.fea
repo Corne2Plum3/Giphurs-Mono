@@ -2,6 +2,27 @@ languagesystem DFLT dflt;
 languagesystem latn dflt;
 
 
+# GSUB 
+
+
+lookup ccmp_Soft_dotted_i_j {
+  lookupflag 0;
+    sub [\i \j ]' [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 ]  by [\dotlessi \uni0237 ];
+    sub [\i \j ]' [\uni0327 ] [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 ]  by [\dotlessi \uni0237 ];
+    sub [\i \j ]' [\uni0327 ] [\uni0327 ] [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 ]  by [\dotlessi \uni0237 ];
+} ccmp_Soft_dotted_i_j;
+
+feature ccmp {
+
+ script DFLT;
+     language dflt ;
+      lookup ccmp_Soft_dotted_i_j;
+
+ script latn;
+     language dflt ;
+      lookup ccmp_Soft_dotted_i_j;
+} ccmp;
+
 # GPOS 
 
 
