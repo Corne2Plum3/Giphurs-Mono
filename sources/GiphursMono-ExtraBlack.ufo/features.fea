@@ -27,12 +27,13 @@ lookup mark_Mark_positioning {
   pos base [\j ] <anchor 762 1440> mark @top_center;
   pos base [\l ] <anchor 533 1380> mark @top_center;
   pos base [\m ] <anchor 646 1040> mark @top_center;
-  pos base [\n \r \u \v \w \x \y \z ] <anchor 616 1040> mark @top_center;
+  pos base [\n \r \u \v \w \x \y \z \dotlessi ] <anchor 616 1040> mark @top_center;
   pos base [\p ] <anchor 630 1040> mark @top_center;
   pos base [\q ] <anchor 602 1040> mark @top_center;
   pos base [\s ] <anchor 606 1040> mark @top_center;
   pos base [\t ] <anchor 535 1380> mark @top_center;
   pos base [\uni25CC ] <anchor 620 1040> mark @top_center;
+  pos base [\uni0237 ] <anchor 762 1040> mark @top_center;
 } mark_Mark_positioning;
 
 lookup mkmk_mark_to_mark_top_center {
@@ -72,7 +73,7 @@ feature mkmk {
 	\less \equal \greater \question \at \A \B \C \D \E \F \G \H \I \J \K \L \M \N \O \P \Q \R \S \T 
 	\U \V \W \X \Y \Z \bracketleft \backslash \bracketright \asciicircum \underscore 
 	\grave \a \b \c \d \e \f \g \h \i \j \k \l \m \n \o \p \q \r \s \t \u \v \w \x \y \z \braceleft \bar 
-	\braceright \asciitilde \uni25CC ];
+	\braceright \asciitilde \uni25CC \uni0237 \dotlessi ];
 @GDEF_Mark = [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A ];
 
 table GDEF {
