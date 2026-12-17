@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="Idieresis" format="2">
+  <advance width="1232"/>
+  <unicode hex="00CF"/>
+  <anchor x="616" y="0" name="bottom_center"/>
+  <anchor x="1172" y="0" name="bottom_right"/>
+  <anchor x="616" y="-20" name="bottom_cedilla"/>
+  <anchor x="616" y="1780" name="top_center"/>
+  <outline>
+    <component base="I"/>
+    <component base="uni0308" xOffset="-26" yOffset="340"/>
+  </outline>
+</glyph>

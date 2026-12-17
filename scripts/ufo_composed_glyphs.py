@@ -1,13 +1,8 @@
 import argparse
 from composed_glyphs.accented_glyph import Accented_Glyph
 from composed_glyphs.composed_glyph import Composed_Glyph
-from composed_glyphs.circled_number_glyph import Circled_Number_Glyph
 from composed_glyphs.composed_glyph_tree import get_children_from_name, is_composed, set_glyph_priorities_from_list
 from composed_glyphs.composite_glyph import Composite_Glyph
-from composed_glyphs.full_stop_number_glyph import Full_Stop_Number_Glyph
-from composed_glyphs.parenthesis_number_glyph import Parenthesis_Number_Glyph
-from composed_glyphs.proportional_digit_glyph import Proportional_Digit_Glyph
-from composed_glyphs.tabular_digit_glyph import Tabular_Digit_Glyph
 from concurrent.futures import ProcessPoolExecutor
 from logger import configure_logging
 import os
@@ -137,37 +132,6 @@ def parse_composed_glyph_csv_line(line: str, index: int | None = None) -> Compos
         copy_anchors: bool = bool(int(data[4]))
         y_offset: int = int(data[5]) if _is_str_an_integer(data[5]) else 0
         return Composite_Glyph(name, weight, styles, copy_anchors, y_offset, glyphs)
-
-    if category == 'P':  # Proportional digit
-        if not _is_str_an_integer(data[4]):
-            _log_fail(f'Invalid param value at column [4]: "{data[4]}" is not a number', index)
-            return None
-        if not _is_str_an_integer(data[5]):
-            _log_fail(f'Invalid param value at column [5]: "{data[5]}" is not a number', index)
-            return None
-        size = int(data[4])
-        digit_value = int(data[5])
-        base = data[6]
-        return Proportional_Digit_Glyph(name, weight, styles, size, digit_value, [base])
-
-    if category == 'T':  # Tabular digit
-        if not _is_str_an_integer(data[4]):
-            _log_fail(f'Invalid param value at column [4]: "{data[4]}" is not a number', index)
-        size = int(data[4])
-        base = data[6]
-        return Tabular_Digit_Glyph(name, weight, styles, size, [base])
-
-    if category == '(':  # number between ()
-        return Parenthesis_Number_Glyph(name, weight, styles, glyphs)
-
-    if category == 'O':  # Circled number
-        if not _is_str_an_integer(data[4]):
-            _log_fail(f'Invalid param value at column [4]: "{data[4]}" is not a number', index)
-        unlink_references: bool = bool(int(data[4]))
-        return Circled_Number_Glyph(name, weight, styles, unlink_references, glyphs)
-
-    if category == 'S':  # Full stop number (w/ period)
-        return Full_Stop_Number_Glyph(name, weight, styles, glyphs)
 
     # Unknown category
     _log_fail(f'Invalid category at column [3]: "{category}"', index)

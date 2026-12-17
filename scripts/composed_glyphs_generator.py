@@ -196,6 +196,8 @@ def get_csv_small_digits() -> list[str]:
 # === ENTRY POINT ===
 
 if __name__ == '__main__':
+    exit(0)  # to be removed
+
     # Read args
     parser = argparse.ArgumentParser(description="Generate lines for composed glyphs CSV file for fractions glyphs into stdin.")
     parser.add_argument('csv_file', type=str, help="Composed glyph CSV to update.")
