@@ -1,7 +1,7 @@
 .PHONY: archive proof tests clean clean_fonts
 
-# Name of the font
-FONT_NAME := "GiphursMono"  # name on the files
+# Name of the font (on files)
+FONT_NAME := GiphursMono
 FONT_VERSION := 0.110
 
 # Paths (without '/' for directories!)
