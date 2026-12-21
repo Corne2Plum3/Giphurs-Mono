@@ -112,7 +112,9 @@ feature mkmk {
 	\agrave \aacute \acircumflex \atilde \adieresis \aring \ccedilla \egrave \eacute 
 	\ecircumflex \edieresis \igrave \iacute \icircumflex \idieresis \ntilde \ograve 
 	\oacute \ocircumflex \otilde \odieresis \ugrave \uacute \ucircumflex \udieresis 
-	\yacute \ydieresis ];
+	\yacute \ydieresis \zero.superior \one.superior \two.superior \three.superior 
+	\four.superior \five.superior \six.superior \seven.superior \eight.superior 
+	\nine.superior ];
 @GDEF_Mark = [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 
 	\uni0327 ];
 

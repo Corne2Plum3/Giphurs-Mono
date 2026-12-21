@@ -320,5 +320,25 @@
     <string>yacute.glif</string>
     <key>ydieresis</key>
     <string>ydieresis.glif</string>
+    <key>zero.superior</key>
+    <string>zero.superior.glif</string>
+    <key>one.superior</key>
+    <string>one.superior.glif</string>
+    <key>two.superior</key>
+    <string>two.superior.glif</string>
+    <key>three.superior</key>
+    <string>three.superior.glif</string>
+    <key>four.superior</key>
+    <string>four.superior.glif</string>
+    <key>five.superior</key>
+    <string>five.superior.glif</string>
+    <key>six.superior</key>
+    <string>six.superior.glif</string>
+    <key>seven.superior</key>
+    <string>seven.superior.glif</string>
+    <key>eight.superior</key>
+    <string>eight.superior.glif</string>
+    <key>nine.superior</key>
+    <string>nine.superior.glif</string>
   </dict>
 </plist>
