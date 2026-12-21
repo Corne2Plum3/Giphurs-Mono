@@ -101,7 +101,12 @@ feature mkmk {
 	\oacute \ocircumflex \otilde \odieresis \ugrave \uacute \ucircumflex \udieresis 
 	\yacute \ydieresis \zero.superior \one.superior \two.superior \three.superior 
 	\four.superior \five.superior \six.superior \seven.superior \eight.superior 
-	\nine.superior ];
+	\nine.superior \zero.subscript \one.subscript \two.subscript 
+	\three.subscript \four.subscript \five.subscript \six.subscript 
+	\seven.subscript \eight.subscript \nine.subscript \zero.numr \one.numr 
+	\two.numr \three.numr \four.numr \five.numr \six.numr \seven.numr \eight.numr 
+	\nine.numr \zero.dnom \one.dnom \two.dnom \three.dnom \four.dnom \five.dnom 
+	\six.dnom \seven.dnom \eight.dnom \nine.dnom ];
 @GDEF_Mark = [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 
 	\uni0327 ];
 

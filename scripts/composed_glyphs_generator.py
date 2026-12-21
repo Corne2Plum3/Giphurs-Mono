@@ -23,8 +23,8 @@ def _get_all_digits_alternates_suffixes(digit_1: int, digit_2: int | None = None
         Example: digits 1 and 2 have a variant `cv01` and `cv02`. Output is:`{'': ('', ''), '.cv01': ('.cv01', ''), '.cv02': ('', '.cv02'), '.cv01.cv02': ('.cv01', '.cv02')}`
     '''
 
-    DIGITS_CV_LIST: dict[int, list[str]] = {}
-    DIGITS_SS_LIST: dict[int, list[str]] = {}
+    DIGITS_CV_LIST: dict[int, list[str]] = {i: [] for i in range(10)}
+    DIGITS_SS_LIST: dict[int, list[str]] = {i: [] for i in range(10)}
     """  # will be used later
     DIGITS_CV_LIST: dict[int, list[str]] = {
         0: ['cv10', 'cv20'],
@@ -180,29 +180,19 @@ def get_csv_small_digits() -> list[str]:
 
     for digit_value, digit_name in enumerate(DIGITS_NAMES):
         for alt_suffix in _get_all_digits_alternates_suffixes(digit_value):
-            # .superior.pnum
-            csv_lines.append(f'{digit_name + alt_suffix + '.superior.pnum'},,3,P,0,{digit_value},{digit_name + alt_suffix + '.superior'}')
-            # .superior.tnum
-            csv_lines.append(f'{digit_name + alt_suffix + '.superior.tnum'},,3,T,0,,{digit_name + alt_suffix + '.superior'}')
             for y_suffix, y_offset in Y_OFFSET.items():  # .subscript, .numr and .dnom
                 # (.subscript/.numr/.dnom)
                 csv_lines.append(f'{digit_name + alt_suffix + y_suffix},,3,C,0,{y_offset},{digit_name + alt_suffix + '.superior'}')
-                # (.subscript/.numr/.dnom).pnum
-                csv_lines.append(f'{digit_name + alt_suffix + y_suffix + '.pnum'},,3,C,0,{y_offset},{digit_name + alt_suffix + '.superior.pnum'}')
-                # (.subscript/.numr/.dnom).tnum
-                csv_lines.append(f'{digit_name + alt_suffix + y_suffix + '.tnum'},,3,C,0,{y_offset},{digit_name + alt_suffix + '.superior.tnum'}')
     return csv_lines
 
 # === ENTRY POINT ===
 
 if __name__ == '__main__':
-    exit(0)  # to be removed
-
     # Read args
     parser = argparse.ArgumentParser(description="Generate lines for composed glyphs CSV file for fractions glyphs into stdin.")
     parser.add_argument('csv_file', type=str, help="Composed glyph CSV to update.")
     parser.add_argument('--all', action='store_true', help="Generate all known CSV lines by the script.")
-    parser.add_argument('--fractions', action='store_true', help="Generate CSV lines for fractions.")
+    #parser.add_argument('--fractions', action='store_true', help="Generate CSV lines for fractions.")
     parser.add_argument('--small_digits', action='store_true', help="Generate CSV lines for .superior, .subscript, .numr and .dnom digits.")
     args = parser.parse_args()
     if args.csv_file is None:
