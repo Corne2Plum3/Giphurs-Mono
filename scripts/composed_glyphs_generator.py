@@ -159,17 +159,50 @@ def _update_csv(csv_file: Path, csv_lines: list[str]) -> int:
 def get_csv_fractions() -> list[str]:
     '''Write CSV lines to generate the fractions.'''
 
+    FRACTION_BAR = "fraction"
+
     # {'glyph name': (numr, dnom)}
     FRACTIONS_DIGITS: dict[str, tuple[int | None, int | None]] = {
         'onequarter': (1, 4),
         'onehalf': (1, 2),
-        'threequarters': (3, 4)
+        'threequarters': (3, 4),
+        'uni2150': (1, 7),
+        'uni2151': (1, 9),
+        'uni2152': (1, 10),
+        'onethird': (1, 3),
+        'twothirds': (2, 3),
+        'uni2155': (1, 5),
+        'uni2156': (2, 5),
+        'uni2157': (3, 5),
+        'uni2158': (4, 5),
+        'uni2159': (1, 6),
+        'uni215A': (5, 6),
+        'oneeighth': (1, 8),
+        'threeeighths': (3, 8),
+        'fiveeighths': (5, 8),
+        'seveneighths': (7, 8),
+        'uni215F': (1, None),
+        'uni2189': (0, 3)
     }
 
     csv_lines: list[str] = []
+    for frac_name, (numr_value, dnom_value) in FRACTIONS_DIGITS.items():
+        if numr_value is not None and numr_value > 9:
+            raise NotImplementedError(f'Numerator value is too high: {numr_value}')
+        if dnom_value is not None and dnom_value > 11:
+            raise NotImplementedError(f'Denominator value is too high: {dnom_value}')
 
-    # TODO
-
+        if numr_value is not None and dnom_value is None:
+            for alt_suffix in _get_all_digits_alternates_suffixes(numr_value):
+                csv_lines.append(f'{frac_name + alt_suffix},,3,F,{numr_value},,{FRACTION_BAR},{DIGITS_NAMES[numr_value] + '.numr'}')
+        if numr_value is None and dnom_value is not None:
+            raise NotImplementedError('Can\'t have a fraction with a denominator without a numerator.')
+        if numr_value is not None and dnom_value is not None:
+            for alt_suffix in _get_all_digits_alternates_suffixes(numr_value, dnom_value % 10):
+                if dnom_value in [10, 11]:
+                    csv_lines.append(f'{frac_name + alt_suffix},,3,F,{numr_value},{dnom_value},{FRACTION_BAR},{DIGITS_NAMES[numr_value] + '.numr'},one.dnom,{DIGITS_NAMES[dnom_value%10] + '.dnom'}')
+                else:  # 0-9
+                    csv_lines.append(f'{frac_name + alt_suffix},,3,F,{numr_value},{dnom_value},{FRACTION_BAR},{DIGITS_NAMES[numr_value] + '.numr'},{DIGITS_NAMES[dnom_value] + '.dnom'}')
     return csv_lines
 
 def get_csv_small_digits() -> list[str]:

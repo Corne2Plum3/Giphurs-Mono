@@ -1,6 +1,7 @@
 import argparse
 from composed_glyphs.accented_glyph import Accented_Glyph
 from composed_glyphs.composed_glyph import Composed_Glyph
+from composed_glyphs.fraction_glyph import Fraction_Glyph
 from composed_glyphs.composed_glyph_tree import get_children_from_name, is_composed, set_glyph_priorities_from_list
 from composed_glyphs.composite_glyph import Composite_Glyph
 from concurrent.futures import ProcessPoolExecutor
@@ -8,6 +9,7 @@ from logger import configure_logging
 import os
 from pathlib import Path
 from tqdm import tqdm
+
 
 # How many process to run at most for parallelizable tasks (excluding gftools)
 PROCESSES_COUNT: int = int(os.environ.get('PROCESSES_COUNT', '1'))
@@ -132,6 +134,14 @@ def parse_composed_glyph_csv_line(line: str, index: int | None = None) -> Compos
         copy_anchors: bool = bool(int(data[4]))
         y_offset: int = int(data[5]) if _is_str_an_integer(data[5]) else 0
         return Composite_Glyph(name, weight, styles, copy_anchors, y_offset, glyphs)
+
+    if category == 'F':  # Fraction glyph
+        if not _is_str_an_integer(data[4]):
+            _log_fail(f'Invalid param value at column [4]: "{data[4]}" is not a number', index)
+            return None
+        numr_value: int | None = int(data[4]) if _is_str_an_integer(data[4]) else None
+        dnom_value: int | None = int(data[5]) if _is_str_an_integer(data[5]) else None
+        return Fraction_Glyph(name, weight, styles, numr_value, dnom_value, glyphs)
 
     # Unknown category
     _log_fail(f'Invalid category at column [3]: "{category}"', index)
