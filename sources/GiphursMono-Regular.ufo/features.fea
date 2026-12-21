@@ -5,12 +5,112 @@ languagesystem latn dflt;
 # GSUB 
 
 
+lookup sups_Superscript_numbers {
+  lookupflag 0;
+    sub \zero by \zero.superior ;
+    sub \one by \one.superior ;
+    sub \two by \two.superior ;
+    sub \three by \three.superior ;
+    sub \four by \four.superior ;
+    sub \five by \five.superior ;
+    sub \six by \six.superior ;
+    sub \seven by \seven.superior ;
+    sub \eight by \eight.superior ;
+    sub \nine by \nine.superior ;
+} sups_Superscript_numbers;
+
+lookup subs_Subscript_numbers {
+  lookupflag 0;
+    sub \zero by \zero.subscript ;
+    sub \one by \one.subscript ;
+    sub \two by \two.subscript ;
+    sub \three by \three.subscript ;
+    sub \four by \four.subscript ;
+    sub \five by \five.subscript ;
+    sub \six by \six.subscript ;
+    sub \seven by \seven.subscript ;
+    sub \eight by \eight.subscript ;
+    sub \nine by \nine.subscript ;
+} subs_Subscript_numbers;
+
+lookup numr_Numerators {
+  lookupflag 0;
+    sub \zero by \zero.numr ;
+    sub \one by \one.numr ;
+    sub \two by \two.numr ;
+    sub \three by \three.numr ;
+    sub \four by \four.numr ;
+    sub \five by \five.numr ;
+    sub \six by \six.numr ;
+    sub \seven by \seven.numr ;
+    sub \eight by \eight.numr ;
+    sub \nine by \nine.numr ;
+} numr_Numerators;
+
+lookup dnom_Denominators {
+  lookupflag 0;
+    sub \zero by \zero.dnom ;
+    sub \one by \one.dnom ;
+    sub \two by \two.dnom ;
+    sub \three by \three.dnom ;
+    sub \four by \four.dnom ;
+    sub \five by \five.dnom ;
+    sub \six by \six.dnom ;
+    sub \seven by \seven.dnom ;
+    sub \eight by \eight.dnom ;
+    sub \nine by \nine.dnom ;
+} dnom_Denominators;
+
 lookup ccmp_Soft_dotted_i_j {
   lookupflag 0;
     sub [\i \j ]' [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 ]  by [\dotlessi \uni0237 ];
     sub [\i \j ]' [\uni0327 ] [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 ]  by [\dotlessi \uni0237 ];
     sub [\i \j ]' [\uni0327 ] [\uni0327 ] [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 ]  by [\dotlessi \uni0237 ];
 } ccmp_Soft_dotted_i_j;
+
+feature sups {
+
+ script DFLT;
+     language dflt ;
+      lookup sups_Superscript_numbers;
+
+ script latn;
+     language dflt ;
+      lookup sups_Superscript_numbers;
+} sups;
+
+feature subs {
+
+ script DFLT;
+     language dflt ;
+      lookup subs_Subscript_numbers;
+
+ script latn;
+     language dflt ;
+      lookup subs_Subscript_numbers;
+} subs;
+
+feature numr {
+
+ script DFLT;
+     language dflt ;
+      lookup numr_Numerators;
+
+ script latn;
+     language dflt ;
+      lookup numr_Numerators;
+} numr;
+
+feature dnom {
+
+ script DFLT;
+     language dflt ;
+      lookup dnom_Denominators;
+
+ script latn;
+     language dflt ;
+      lookup dnom_Denominators;
+} dnom;
 
 feature ccmp {
 
@@ -85,6 +185,7 @@ feature mkmk {
      language dflt ;
       lookup mkmk_mark_to_mark_top_center;
 } mkmk;
+#Mark attachment classes (defined in GDEF, used in lookupflags)
 
 @GDEF_Simple = [\space \exclam \quotedbl \numbersign \dollar \percent \ampersand 
 	\quotesingle \parenleft \parenright \asterisk \plus \comma \hyphen \period 
