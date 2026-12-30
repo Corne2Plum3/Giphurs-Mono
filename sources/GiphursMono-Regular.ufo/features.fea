@@ -129,17 +129,17 @@ feature ccmp {
 lookup mark_Mark_positioning {
   lookupflag 0;
   markClass [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 ] <anchor 642 1040> @top_center;
-  pos base [\A \D \H \I \K \M \N \O \P \Q \R \S \T \U \V \W \X \Y \Z ] <anchor 616 1380> mark @top_center;
+  pos base [\A \D \H \I \K \M \N \O \P \Q \R \S \T \U \V \W \X \Y \Z \Eth \Oslash \OE ] <anchor 616 1380> mark @top_center;
   pos base [\B ] <anchor 636 1380> mark @top_center;
   pos base [\C \G \Ccedilla ] <anchor 634 1380> mark @top_center;
-  pos base [\E \F ] <anchor 626 1380> mark @top_center;
+  pos base [\E \F \AE ] <anchor 626 1380> mark @top_center;
   pos base [\J ] <anchor 997 1380> mark @top_center;
   pos base [\L ] <anchor 235 1380> mark @top_center;
   pos base [\a ] <anchor 580 1040> mark @top_center;
   pos base [\b \h \k ] <anchor 230 1380> mark @top_center;
   pos base [\c \ccedilla ] <anchor 648 1040> mark @top_center;
   pos base [\d ] <anchor 1002 1380> mark @top_center;
-  pos base [\e \m \n \o \r \u \v \w \x \y \z \dotlessi ] <anchor 616 1040> mark @top_center;
+  pos base [\e \m \n \o \r \u \v \w \x \y \z \dotlessi \ae \oslash \oe ] <anchor 616 1040> mark @top_center;
   pos base [\f ] <anchor 748 1380> mark @top_center;
   pos base [\g ] <anchor 592 1040> mark @top_center;
   pos base [\i \egrave \eacute \ecircumflex \edieresis \igrave \iacute \icircumflex \idieresis \ntilde \ograve \oacute \ocircumflex \otilde \odieresis \ugrave \uacute \ucircumflex \udieresis \yacute \ydieresis ] <anchor 616 1376> mark @top_center;
@@ -155,6 +155,7 @@ lookup mark_Mark_positioning {
   pos base [\Egrave \Eacute \Ecircumflex \Edieresis ] <anchor 626 1716> mark @top_center;
   pos base [\agrave \aacute \acircumflex \atilde \adieresis ] <anchor 580 1376> mark @top_center;
   pos base [\aring ] <anchor 580 1434> mark @top_center;
+  pos base [\mu ] <anchor 578 1040> mark @top_center;
 } mark_Mark_positioning;
 
 lookup mkmk_mark_to_mark_top_center {
@@ -209,7 +210,11 @@ feature mkmk {
 	\six.dnom \seven.dnom \eight.dnom \nine.dnom \onequarter \onehalf 
 	\threequarters \uni2150 \uni2151 \uni2152 \onethird \twothirds \uni2155 
 	\uni2156 \uni2157 \uni2158 \uni2159 \uni215A \oneeighth \threeeighths 
-	\fiveeighths \seveneighths \uni215F \uni2189 \fraction ];
+	\fiveeighths \seveneighths \uni215F \uni2189 \fraction \exclamdown \uni00A0 
+	\cent \sterling \currency \degree \yen \brokenbar \section \dieresis \logicalnot 
+	\guillemotleft \guillemotright \macron \plusminus \acute \mu \paragraph 
+	\periodcentered \cedilla \questiondown \AE \Eth \multiply \Oslash \Thorn 
+	\germandbls \ae \eth \divide \oslash \thorn \oe \OE ];
 @GDEF_Mark = [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 
 	\uni0327 ];
 
