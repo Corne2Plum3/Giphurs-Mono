@@ -2,7 +2,7 @@
 
 # Name of the font (on files)
 FONT_NAME := GiphursMono
-FONT_VERSION := 0.110
+FONT_VERSION := 0.120
 
 # Paths (without '/' for directories!)
 IMAGES_DIR := ./documentation

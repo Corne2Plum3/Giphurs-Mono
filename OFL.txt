@@ -1,4 +1,4 @@
-Copyright 2026 The Giphurs Mono Project Authors (https://github.com/Corne2Plum3/Giphurs-Mono)
+Copyright 2027 The Giphurs Mono Project Authors (https://github.com/Corne2Plum3/Giphurs-Mono)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
