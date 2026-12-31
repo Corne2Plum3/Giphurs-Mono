@@ -510,5 +510,15 @@
     <string>oslash.glif</string>
     <key>thorn</key>
     <string>thorn.glif</string>
+    <key>copyright</key>
+    <string>copyright.glif</string>
+    <key>ordfeminine</key>
+    <string>ordfeminine.glif</string>
+    <key>registered</key>
+    <string>registered.glif</string>
+    <key>ordmasculine</key>
+    <string>ordmasculine.glif</string>
+    <key>Euro</key>
+    <string>E_uro.glif</string>
   </dict>
 </plist>

@@ -228,7 +228,8 @@ feature mkmk {
 	\cent \sterling \currency \multiply \yen \brokenbar \section \dieresis 
 	\guillemotleft \logicalnot \guillemotright \macron \degree \plusminus \acute 
 	\paragraph \periodcentered \mu \cedilla \questiondown \AE \Eth \Oslash \Thorn 
-	\germandbls \ae \oe \OE \eth \divide \oslash \thorn ];
+	\germandbls \ae \oe \OE \eth \divide \oslash \thorn \copyright \ordfeminine 
+	\registered \ordmasculine \Euro ];
 @GDEF_Mark = [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 
 	\uni0327 ];
 
