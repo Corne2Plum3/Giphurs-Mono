@@ -29,7 +29,7 @@
     <key>note</key>
     <string>2026-11-10: Created with FontForge (http://fontforge.org)</string>
     <key>openTypeHeadCreated</key>
-    <string>2026/12/21 21:17:52</string>
+    <string>2026/12/31 22:46:00</string>
     <key>openTypeHheaAscender</key>
     <integer>2048</integer>
     <key>openTypeHheaDescender</key>
@@ -75,6 +75,14 @@
     <true/>
     <key>guidelines</key>
     <array>
+      <dict>
+        <key>x</key>
+        <real>1024</real>
+        <key>y</key>
+        <real>974</real>
+        <key>angle</key>
+        <real>0</real>
+      </dict>
       <dict>
         <key>x</key>
         <real>1024</real>

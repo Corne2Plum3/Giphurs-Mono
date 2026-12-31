@@ -129,7 +129,7 @@ feature ccmp {
 lookup mark_Mark_positioning {
   lookupflag 0;
   markClass [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 ] <anchor 642 1040> @top_center;
-  pos base [\A \B \D \H \I \O \P \Q \R \S \T \U \V \W \X \Y \Z ] <anchor 616 1380> mark @top_center;
+  pos base [\A \B \D \H \I \O \P \Q \R \S \T \U \V \W \X \Y \Z \Eth \Oslash \OE ] <anchor 616 1380> mark @top_center;
   pos base [\C \G \Ccedilla ] <anchor 652 1380> mark @top_center;
   pos base [\E \F ] <anchor 621 1380> mark @top_center;
   pos base [\J ] <anchor 972 1380> mark @top_center;
@@ -141,14 +141,14 @@ lookup mark_Mark_positioning {
   pos base [\b \h \k ] <anchor 250 1380> mark @top_center;
   pos base [\c \ccedilla ] <anchor 650 1050> mark @top_center;
   pos base [\d ] <anchor 982 1380> mark @top_center;
-  pos base [\e \o ] <anchor 616 1050> mark @top_center;
+  pos base [\e \o \oslash ] <anchor 616 1050> mark @top_center;
   pos base [\f ] <anchor 725 1380> mark @top_center;
   pos base [\g ] <anchor 589 1040> mark @top_center;
   pos base [\i \idieresis \udieresis \ydieresis ] <anchor 616 1440> mark @top_center;
   pos base [\j ] <anchor 762 1440> mark @top_center;
   pos base [\l ] <anchor 533 1380> mark @top_center;
   pos base [\m ] <anchor 646 1040> mark @top_center;
-  pos base [\n \r \u \v \w \x \y \z \dotlessi ] <anchor 616 1040> mark @top_center;
+  pos base [\n \r \u \v \w \x \y \z \dotlessi \ae \oe ] <anchor 616 1040> mark @top_center;
   pos base [\p ] <anchor 630 1040> mark @top_center;
   pos base [\q ] <anchor 602 1040> mark @top_center;
   pos base [\s ] <anchor 606 1040> mark @top_center;
@@ -167,6 +167,8 @@ lookup mark_Mark_positioning {
   pos base [\egrave \eacute \ecircumflex \ograve \oacute \ocircumflex \otilde ] <anchor 616 1386> mark @top_center;
   pos base [\edieresis \odieresis ] <anchor 616 1450> mark @top_center;
   pos base [\igrave \iacute \icircumflex \ntilde \ugrave \uacute \ucircumflex \yacute ] <anchor 616 1376> mark @top_center;
+  pos base [\mu ] <anchor 596 1040> mark @top_center;
+  pos base [\AE ] <anchor 626 1380> mark @top_center;
 } mark_Mark_positioning;
 
 lookup mkmk_mark_to_mark_top_center {
@@ -222,7 +224,12 @@ feature mkmk {
 	\six.dnom \seven.dnom \eight.dnom \nine.dnom \onequarter \onehalf 
 	\threequarters \uni2150 \uni2151 \uni2152 \onethird \twothirds \uni2155 
 	\uni2156 \uni2157 \uni2158 \uni2159 \uni215A \oneeighth \threeeighths 
-	\fiveeighths \seveneighths \uni215F \uni2189 \fraction ];
+	\fiveeighths \seveneighths \uni215F \uni2189 \fraction \uni00A0 \exclamdown 
+	\cent \sterling \currency \multiply \yen \brokenbar \section \dieresis 
+	\guillemotleft \logicalnot \guillemotright \macron \degree \plusminus \acute 
+	\paragraph \periodcentered \mu \cedilla \questiondown \AE \Eth \Oslash \Thorn 
+	\germandbls \ae \oe \OE \eth \divide \oslash \thorn \copyright \ordfeminine 
+	\registered \ordmasculine \Euro ];
 @GDEF_Mark = [\gravecomb \acutecomb \uni0302 \tildecomb \uni0308 \uni030A \uni0307 
 	\uni0327 ];
 
